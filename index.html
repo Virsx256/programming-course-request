@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سنتر فيوتشر | كورس البرمجة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --accent: #00d2ff;
+            --accent-2: #3a7bd5;
+            --bg-body: #050b18;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 210, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(58, 123, 213, 0.1) 0%, transparent 40%);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 500px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* تأثير زينة خلف الكارد */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 100px;
+            height: 100px;
+            background: var(--accent);
+            filter: blur(60px);
+            z-index: -1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-weight: 800;
+            font-size: 2rem;
+            background: linear-gradient(to left, var(--accent), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+
+        .input-group {
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #e2e8f0;
+            padding-right: 5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            right: 18px;
+            color: var(--accent);
+            font-size: 1.1rem;
+            pointer-events: none;
+        }
+
+        .input-wrapper input, 
+        .input-wrapper select {
+            width: 100%;
+            padding: 14px 50px 14px 15px; /* مسافة أيمن أكبر للأيقونة */
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            color: #fff;
+            outline: none;
+            transition: 0.3s;
+            font-size: 1rem;
+            appearance: none; /* إزالة سهم المتصفح الافتراضي في الـ Select */
+        }
+
+        /* إضافة سهم مخصص للـ Select */
+        .input-wrapper.select-box::after {
+            content: '\f107';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 18px;
+            color: #666;
+        }
+
+        .input-wrapper input:focus, 
+        .input-wrapper select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(45deg, var(--accent-2), var(--accent));
+            border: none;
+            border-radius: 15px;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 210, 255, 0.3);
+        }
+
+        .info-box {
+            background: rgba(0, 210, 255, 0.1);
+            border: 1px dashed var(--accent);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            color: #d1d5db;
+            line-height: 1.6;
+        }
+
+        #statusMsg {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 10px;
+            display: none;
+        }
+
+        /* استعلامات الوسائط للتجاوب */
+        @media (max-width: 480px) {
+            .card {
+                padding: 30px 20px;
+                border-radius: 20px;
+            }
+            .header h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="header">
+            <h1>سنتر فيوتشر</h1>
+            <p>نموذج الانضمام لكورس البرمجة الشامل</p>
+        </div>
+
+        <div class="info-box">
+            <i class="fas fa-info-circle"></i> 
+            كورس <b>أساسيات البرمجة</b> يشمل: المنطق البرمجي، مقدمة Fullstack، والتدريب على مشاريع حقيقية.
+        </div>
+
+        <form id="tgForm">
+            <div class="input-group">
+                <label>اسم الطالب</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user-graduate"></i>
+                    <input type="text" id="name" placeholder="الاسم ثلاثي أو رباعي" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>رقم الموبايل / واتساب</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-phone-alt"></i>
+                    <input type="tel" id="phone" placeholder="01xxxxxxxxx" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>المرحلة الدراسية</label>
+                <div class="input-wrapper select-box">
+                    <i class="fas fa-school"></i>
+                    <select id="stage" required>
+                        <option value="" disabled selected>اختر مرحلتك</option>
+                        <option value="صف أول إعدادي">الصف الأول الإعدادي</option>
+                        <option value="صف ثاني إعدادي">الصف الثاني الإعدادي</option>
+                        <option value="صف ثالث إعدادي">الصف الثالث الإعدادي</option>
+                        <option value="صف أول ثانوي">الصف الأول الثانوي</option>
+                        <option value="صف ثاني ثانوي">الصف الثاني الثانوي</option>
+                        <option value="صف ثالث ثانوي">الصف الثالث الثانوي</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>الكورس المحدد</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-laptop-code"></i>
+                    <input type="text" value="أساسيات البرمجة (Web Intro + Projects)" readonly style="background: rgba(255,255,255,0.05); cursor: not-allowed; color: #888;">
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">تأكيد الحجز الآن</button>
+            <div id="statusMsg"></div>
+        </form>
+    </div>
+
+    <script>
+        const TELEGRAM_TOKEN = '8579295852:AAHE1OqPPSu9lcO8eSE7I53ZSfz-pe8M3wE';
+        const CHAT_ID = '7846676954';
+
+        document.getElementById('tgForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const status = document.getElementById('statusMsg');
+            
+            // سحب البيانات
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const stage = document.getElementById('stage').value;
+
+            btn.disabled = true;
+            btn.innerHTML = 'جاري المعالجة...';
+
+            const text = `🎯 **حجز جديد في سنتر فيوتشر**\n\n` +
+                         `👤 **الاسم:** ${name}\n` +
+                         `📞 **الهاتف:** ${phone}\n` +
+                         `🏫 **المرحلة:** ${stage}\n` +
+                         `💻 **الكورس:** أساسيات البرمجة & Fullstack\n\n` +
+                         `⏱ **الوقت:** ${new Date().toLocaleString('ar-EG')}`;
+
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: CHAT_ID,
+                        text: text,
+                        parse_mode: 'Markdown'
+                    })
+                });
+
+                if (response.ok) {
+                    status.style.display = 'block';
+                    status.style.backgroundColor = 'rgba(74, 222, 128, 0.2)';
+                    status.style.color = '#4ade80';
+                    status.innerHTML = 'تم استلام طلبك بنجاح! سنتواصل معك.';
+                    document.getElementById('tgForm').reset();
+                } else {
+                    throw new Error();
+                }
+            } catch (err) {
+                status.style.display = 'block';
+                status.style.backgroundColor = 'rgba(239, 68, 68, 0.2)';
+                status.style.color = '#f87171';
+                status.innerHTML = 'حدث خطأ في الإرسال، جرب مرة أخرى.';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = 'تأكيد الحجز الآن';
+            }
+        });
+    </script>
+</body>
+</html>
+
